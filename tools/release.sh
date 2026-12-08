@@ -34,7 +34,9 @@ if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
   exit 1
 fi
 
-python3 tools/check_tag.py "$TAG"
+# python3 everywhere but Windows, where the launcher is `py -3`.
+if command -v python3 >/dev/null 2>&1; then PY=python3; elif command -v python >/dev/null 2>&1; then PY=python; else PY="py -3"; fi
+$PY tools/check_tag.py "$TAG"
 
 git tag -a "$TAG" -m "$TAG"
 git push origin "$TAG"
