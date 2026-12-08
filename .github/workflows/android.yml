@@ -36,7 +36,26 @@ jobs:
       # testDebugUnitTest, the JVM modules (extensions, api-spotify, host-cdp) run test.
       # The live tests in host-cdp skip themselves without a browser to drive.
       - name: Unit tests
-        run: ./gradlew :app:testDebugUnitTest :host-android:testDebugUnitTest :extensions:test :api-spotify:test :host-cdp:test
+        run: |
+          set +e
+          ./gradlew :app:testDebugUnitTest :host-android:testDebugUnitTest :extensions:test :api-spotify:test :host-cdp:test --continue
+          code=$?
+          # A failing run says which test failed, on the run page and not only in the log.
+          if [ $code -ne 0 ]; then
+            python3 - <<'PY'
+          import glob, re
+          bad = 0
+          for f in glob.glob("**/build/test-results/**/*.xml", recursive=True):
+              text = open(f, encoding="utf-8", errors="replace").read()
+              for m in re.finditer(r'<testcase name="([^"]+)" classname="([^"]+)"[^>]*>\s*<failure[^>]*message="([^"]*)"', text):
+                  bad += 1
+                  msg = m.group(3).replace("\n", " ")[:300]
+                  print("::error title=%s::%s: %s" % (m.group(2), m.group(1), msg))
+          if bad == 0:
+              print("::error::the test run failed and no test report says why")
+          PY
+            exit $code
+          fi
 
       - name: Test reports
         if: ${{ failure() }}
