@@ -19,12 +19,11 @@ app/build
 # Firebase
 app/google-services.json
 
-# Keystore files
-*.jks
+# Keystore files: keystore/release.jks is committed, so CI can sign the releases with no
+# secrets. Use your own key (in the repository secrets) before you give the app to others.
 *.keystore
 *.p12
 *.pem
-keystore/
 
 # OS files
 Thumbs.db
