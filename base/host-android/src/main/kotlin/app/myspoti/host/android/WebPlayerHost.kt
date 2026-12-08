@@ -1019,7 +1019,7 @@ class WebPlayerHost(private val context: Context) : BridgeHost {
 
     companion object {
         /** Logcat tag of the engine: `adb logcat -s Myspoti`. */
-        const val LOG = "Spotify"
+        const val LOG = "Spotivy"
         const val PLAYER_URL = "https://open.spotify.com/"
         private val PLAYER_ROOT = Regex("""https://open\.spotify\.com/intl-[a-z]{2,3}(?:-[a-zA-Z]{2,4})?/""")
         private const val ROOT_KEY = "player_root"

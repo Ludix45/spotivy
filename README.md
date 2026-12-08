@@ -1,63 +1,126 @@
-# Spotify (Android)
+# Spotivy
 
-A Spotify client for Android: your own account, home, search, library, playlists, podcasts,
-Spotify Connect, lyrics and offline downloads through extensions.
+A native Android client for Spotify: your own account, home, search, your library, playlists,
+podcasts, Spotify Connect, lyrics, and offline downloads through extensions.
 
-This build signs in with the **sp_dc** code instead of Spotify's web login page, which no longer
-works on the phone. Everything else works as before.
+Spotivy signs in with the **sp_dc** code of your Spotify session, so there is no Spotify login page
+to load in the app. Everything else works the way it did before.
+
+> [!NOTE]
+> Spotivy is not made by Spotify and is not affiliated with Spotify. It is a personal build, and
+> you are responsible for the account you use it with.
+
+---
+
+## Features
+
+| | |
+|---|---|
+| **Ad-free playback** | Spotify's own web player runs inside the app; ad breaks are switched off. |
+| **Your library** | Liked Songs, playlists, albums, artists, podcasts, recently played, stats. |
+| **Search and Home** | Spotify's catalogue, made-for-you blocks, new releases, What's New. |
+| **Lyrics** | Word-by-word lyrics, translations, romanisation, and the official videos. |
+| **Offline downloads** | Through download-source extensions; files stay encrypted on the phone. |
+| **Spotify Connect** | Play on your other devices, Jam, Google Cast, Android Auto. |
+| **Two looks** | Classic and Immersive, plus small things like an equalizer and AutoMix. |
+| **Extensions** | Community scripts (lyrics, audio sources, pages) that run in a sandbox. |
+| **In-app updates** | A new release of this repository is offered, downloaded and installed inside the app. |
+
+## Install
+
+Download the APK of the latest release and open it. Android asks once to allow installs from your
+browser or file manager.
+
+| APK | Phone |
+|---|---|
+| `Spotivy-<version>-ARMv8.apk` | Almost every phone of the last ten years (64-bit). **Take this one when in doubt.** |
+| `Spotivy-<version>-ARMv7.apk` | Older or entry-level 32-bit phones. |
+| `Spotivy-<version>-TV.apk` | Android TV and Google TV. |
+| `Spotivy-<version>-universal.apk` | Both ARM versions in one file, larger. |
+
+Requires Android 10 (API 29) or later.
 
 ## Sign in
 
-The app asks for one thing: the `sp_dc` code of your Spotify account.
+Spotivy asks for one thing: the `sp_dc` code of your Spotify session.
 
 1. On a computer, sign in to <https://open.spotify.com>.
-2. Open the browser's developer tools → **Application** → **Cookies** → `open.spotify.com`.
-3. Copy the value of the `sp_dc` cookie and paste it in the app.
+2. Open the browser's developer tools, then **Application → Cookies → `open.spotify.com`**.
+3. Copy the value of the `sp_dc` cookie and paste it into the app.
 
-The code is the session of your account, so keep it to yourself. It stays on the phone and is only
-handed to Spotify's own web player, which is what plays the music.
+The code is a session credential: keep it private. It stays on the phone, in the app's own web view,
+and is only used by Spotify's player.
+
+## Updates
+
+Every release published in this repository is offered inside the app: Settings **About** shows the
+new version, and the update button downloads and installs it. The check reads
+`https://api.github.com/repos/Ludix45/spotivy/releases` and picks the APK that matches the phone's
+ABI.
+
+A release is made with a tag. `vX.Y.Z` is a stable release, `vX.Y.Z-beta.N` is a pre-release offered
+to beta builds only:
+
+```sh
+tools/release.sh 1.1.0
+```
+
+The script checks the version is strict semver and above the last tag, then pushes the tag. The
+workflow [`.github/workflows/android.yml`](.github/workflows/android.yml) runs the unit tests,
+builds the four APKs, signs them and publishes the GitHub release with the notes taken from
+[`CHANGELOG.md`](CHANGELOG.md). No manual upload is needed.
 
 ## Build it yourself
 
-```sh
-cd base
-./gradlew assembleDebug
-```
-
-A release build (signed, all the APKs):
+Requirements: JDK 21, the Android SDK with **platform android-37** and **build-tools 36+**.
 
 ```sh
 cd base
+./gradlew assembleDebug                     # a debug APK
 ./gradlew assembleRelease :app:collectApks \
   -PappVersionName=1.0.0 -PappVersionCode=1000 \
-  -PupdateRepo=<owner>/<repo>
+  -PupdateRepo=Ludix45/spotivy              # the four release APKs, signed
 ```
 
-`-PupdateRepo` is the GitHub `owner/repo` whose releases the app checks: it is what makes the
-in-app updater work. Leave it out for a local build with the update check off.
+The APKs are written to `base/app/build/release-apks/`.
 
-## Releases and the in-app updater
+| Gradle property | Meaning |
+|---|---|
+| `-PappVersionName` | Version name (`1.0.0`). Without it the build is a local beta. |
+| `-PappVersionCode` | Version code (CI uses `1000 + run number`). |
+| `-PupdateRepo` | GitHub `owner/repo` whose releases the app checks. Empty: the check is off. |
+| `-Pabis` | Build for one ABI only, e.g. `-Pabis=arm64-v8a`. |
 
-`.github/workflows/android.yml` builds and publishes. A tag `vX.Y.Z` (strict semver, `v1.0.0` and
-up) produces a GitHub release with the APKs, and the app's update check reads those releases. A
-tag containing `-` (`v1.1.0-beta.1`) is a pre-release, offered to beta builds only.
+## Signing
 
-The easiest way to cut one:
+`base/keystore/release.jks` (alias `spotivy`, password `spotivy-release`) signs the releases of this
+repository, so the automatic release works with no setup. The key is public: anyone can sign an APK
+that claims to be Spotivy. If you give the app to other people, generate a key of your own, keep it
+private, and put it in the repository secrets (`SPOTIVY_STABLE_KEYSTORE_BASE64`,
+`SPOTIVY_STABLE_KEYSTORE_PASSWORD`, `SPOTIVY_STABLE_KEY_ALIAS`, `SPOTIVY_STABLE_KEY_PASSWORD`); the
+workflow uses them when they are set.
 
-```sh
-tools/release.sh 1.0.0
+An APK signed with a different key cannot update an installed app.
+
+## Project layout
+
 ```
-
-It checks the tree is clean, creates the tag and pushes it; the workflow does the rest.
-
-Signing keys are repository secrets: `SPOTIFY_STABLE_KEYSTORE_BASE64`,
-`SPOTIFY_STABLE_KEYSTORE_PASSWORD`, `SPOTIFY_STABLE_KEY_ALIAS`, `SPOTIFY_STABLE_KEY_PASSWORD` for
-stable releases (same names with `SPOTIFY_` instead of `SPOTIFY_STABLE_` for betas). Keep the key:
-an APK signed with another one cannot update an installed app.
+base/
+  app/              the Android app: UI, view models, downloads, extensions UI
+  api/              the Spotify contract the UI sees (pure Kotlin)
+  api-spotify/      the Spotify implementation, over the web player
+  host-android/     the WebView host: the page, the bridge, playback
+  host-cdp/         a desktop host for the live tests
+  automix/          song analysis and DJ-style transitions
+  extensions/       the extension sandbox, manifests and catalogue
+tools/              release helpers
+docs/               extension API and design notes
+```
 
 ## License and credits
 
-GPL-3.0. This is a fork of [Myspoti](https://github.com/kota-zo/myspoti) by kota-zo: the app, its
-screens and its extensions platform are their work. See [LICENSE](LICENSE) and
-[ATTRIBUTION.md](ATTRIBUTION.md). Spotify is a trademark of Spotify AB; this app is not made by
-Spotify and is not affiliated with it.
+GPL-3.0, the same license as the project this is a fork of: [Myspoti](https://github.com/kota-zo/myspoti)
+by kota-zo and its contributors. See [LICENSE](LICENSE) and [ATTRIBUTION.md](ATTRIBUTION.md).
+
+Spotify is a trademark of Spotify AB. Spotivy is not made by Spotify, is not the official Spotify
+application, and is not affiliated with Spotify in any way.

@@ -9,10 +9,8 @@ local.properties
 captures/
 .cxx/
 
-# Signing keys: never commit them
-keystore/
-base/keystore/
-*.jks
+# Signing keys: base/keystore is committed so the release workflow can sign with no setup.
+# Add your own key to the repository secrets instead if you give the app to other people.
 *.keystore
 
 # Built APKs

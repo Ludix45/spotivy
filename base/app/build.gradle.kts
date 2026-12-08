@@ -32,7 +32,7 @@ android {
     compileSdk = 37
 
     // Two channels that install side by side: betas ("2.0.0-beta.3") stay "app.myspoti",
-    // signed with the first key, as "Spotify Beta"; releases are "app.myspoti.stable",
+    // signed with the first key, as "Spotivy Beta"; releases are "app.myspoti.stable",
     // signed with their own key, as "Myspoti".
     // Local builds (no version given) are on the beta side, like the phone test builds.
     val version = (findProperty("appVersionName") as String?) ?: "1.0.0"
@@ -40,7 +40,7 @@ android {
     val beta = findProperty("appVersionName") == null || version.contains("-beta")
     defaultConfig {
         applicationId = if (automixLab) "app.myspoti.automixlab" else if (beta) "app.myspoti" else "app.myspoti.stable"
-        manifestPlaceholders["appLabel"] = if (automixLab) "Spotify Mix Lab" else if (beta) "Spotify Beta" else "Spotify"
+        manifestPlaceholders["appLabel"] = if (automixLab) "Spotivy Mix Lab" else if (beta) "Spotivy Beta" else "Spotivy"
         // The adb command line (com.music.spotui.cli): betas and debug builds only.
         manifestPlaceholders["cliEnabled"] = beta.toString()
         minSdk = 29
@@ -50,7 +50,7 @@ android {
         versionName = version
         // GitHub "owner/repo" whose releases the app checks for updates; empty = off
         // (local builds). CI sets it to the repository it builds.
-        buildConfigField("String", "UPDATE_REPO", "\"${(findProperty("updateRepo") as String?) ?: System.getenv("SPOTIFY_UPDATE_REPO") ?: ""}\"")
+        buildConfigField("String", "UPDATE_REPO", "\"${(findProperty("updateRepo") as String?) ?: System.getenv("SPOTIVY_UPDATE_REPO") ?: ""}\"")
         // -Pabis=arm64-v8a: one APK for one phone (the test builds). Without it, the ABI splits below.
         (findProperty("abis") as String?)?.let { ndk { abiFilters += it.split(",") } }
         // On-device tests (codecs): ./gradlew connectedDebugAndroidTest
@@ -63,20 +63,20 @@ android {
     }
 
     // Release key from the CI secrets (env), else keystore/keystore.properties.
-    val envStore = System.getenv("SPOTIFY_KEYSTORE")
+    val envStore = System.getenv("SPOTIVY_KEYSTORE")
     val hasReleaseKey = envStore != null || keystorePropertiesFile.exists()
     // A stable release (a version without "-beta", given by CI) is never signed with the debug key:
     // without the release key the build stops. Local builds (no version) and -PoverDev are not stable releases.
     val stableRelease = !beta && findProperty("overDev") == null
     if (stableRelease && !hasReleaseKey && gradle.startParameter.taskNames.any { Regex("(assemble|bundle|package|install)Release").containsMatchIn(it) })
-        throw GradleException("A stable release needs the release key: set SPOTIFY_KEYSTORE (CI) or add keystore/keystore.properties.")
+        throw GradleException("A stable release needs the release key: set SPOTIVY_KEYSTORE (CI) or add keystore/keystore.properties.")
     signingConfigs {
         create("release") {
             if (envStore != null) {
                 storeFile = file(envStore)
-                storePassword = System.getenv("SPOTIFY_KEYSTORE_PASSWORD")
-                keyAlias = System.getenv("SPOTIFY_KEY_ALIAS")
-                keyPassword = System.getenv("SPOTIFY_KEY_PASSWORD")
+                storePassword = System.getenv("SPOTIVY_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("SPOTIVY_KEY_ALIAS")
+                keyPassword = System.getenv("SPOTIVY_KEY_PASSWORD")
             } else if (keystorePropertiesFile.exists()) {
                 storeFile = rootProject.file("keystore/${keystoreProperties.getProperty("storeFile")}")
                 storePassword = keystoreProperties.getProperty("storePassword")
@@ -90,7 +90,7 @@ android {
         debug {
             // Installs next to the release apps (own data, own sign-in).
             if (!automixLab) applicationIdSuffix = ".dev"
-            manifestPlaceholders["appLabel"] = if (automixLab) "Spotify Mix Lab" else "Spotify dev"
+            manifestPlaceholders["appLabel"] = if (automixLab) "Spotivy Mix Lab" else "Spotivy dev"
             manifestPlaceholders["cliEnabled"] = "true"
         }
         release {
@@ -101,7 +101,7 @@ android {
             // beta on the test phone without replacing the signed beta installed there.
             if (findProperty("overDev") != null && !automixLab) {
                 applicationIdSuffix = ".dev"
-                manifestPlaceholders["appLabel"] = "Spotify dev"
+                manifestPlaceholders["appLabel"] = "Spotivy dev"
             }
             isMinifyEnabled = true
             isShrinkResources = true
@@ -213,16 +213,16 @@ dependencies {
 }
 /**
  * `./gradlew :app:collectApks` after assembleRelease: the APKs under clear names in
- * build/release-apks/: Myspoti-2.4.0-ARMv8.apk (64-bit phones, almost all of them),
- * Myspoti-2.4.0-ARMv7.apk (32-bit), Myspoti-2.4.0-universal.apk (both) and Myspoti-2.4.0-TV.apk
+ * build/release-apks/: Spotivy-1.0.0-ARMv8.apk (64-bit phones, almost all of them),
+ * Spotivy-1.0.0-ARMv7.apk (32-bit), Spotivy-1.0.0-universal.apk (both) and Spotivy-1.0.0-TV.apk
  * (Android TV: the universal APK, since many TVs run 32-bit apps on a 64-bit chip). Betas are
- * Myspoti-Beta-..., the optimised dev builds Myspoti-dev-...
+ * Spotivy-Beta-..., the optimised dev builds Spotivy-dev-...
  */
 tasks.register("collectApks") {
     mustRunAfter("assembleRelease")
     val version = (findProperty("appVersionName") as String?) ?: "1.0.0"
     val beta = findProperty("appVersionName") == null || version.contains("-beta")
-    val app = when { findProperty("overDev") != null -> "Spotify-dev"; beta -> "Spotify-Beta"; else -> "Spotify" }
+    val app = when { findProperty("overDev") != null -> "Spotivy-dev"; beta -> "Spotivy-Beta"; else -> "Spotivy" }
     // Copies: the configuration cache cannot keep a reference to the script's own values.
     val abis = RELEASE_ABIS.toList()
     val abiNames = ABI_NAMES.toMap()

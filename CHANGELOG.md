@@ -5,7 +5,7 @@ Each release on GitHub shows its section below. The app shows it too when it off
 ## 1.0.0
 
 - 🔑 **Sign-in with the sp_dc code**: Spotify's web sign-in page is replaced by one field, the session code of your account (sp_dc), which is what the player itself reads. Everything else — home, library, playlists, search, podcasts, Connect, lyrics, downloads — works as before.
-- 🎨 The app is called **Spotify**, with its own roundel launcher icon.
+- 🎨 The app is called **Spotivy**, with its own roundel launcher icon.
 - 🔄 **Updates from this repository**: a new release is offered inside the app, downloaded and installed from the GitHub releases of the repository the build points at.
 
 ## 2.4.0

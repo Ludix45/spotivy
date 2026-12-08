@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Monochrome mark: the three arcs, tinted by the launcher. -->
+<!-- Spotivy launcher mark: the three arcs, tinted by the launcher. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path android:pathData="M24,54a30,30 0 1,0 60,0a30,30 0 1,0 -60,0z" android:fillColor="#00000000" />
+    <path android:pathData="M24,54a30,30 0 1,0 60,0a30,30 0 1,0 -60,0z" android:fillColor="#FFFFFFFF" />
     <path android:pathData="M34.5,50.5 C43.5,43 64,43 73.5,50.5" android:strokeColor="#FFFFFFFF" android:strokeWidth="6.4"
         android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000" />
     <path android:pathData="M37.5,61 C45,55 62,55 69.5,61.5" android:strokeColor="#FFFFFFFF" android:strokeWidth="5.6"
