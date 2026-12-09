@@ -82,6 +82,8 @@ internal fun sessionCheck(answer: Result<Boolean>): SessionCheck = answer.fold(
 class MainActivity : AppCompatActivity() {
     private lateinit var root: FrameLayout
     private var signedIn by mutableStateOf(false)
+    /** The sign-in on Spotify's own page, inside the app (see [SpDcBrowser]). */
+    private var browserLogin: android.app.Dialog? = null
     /** The session is asked for in the app (the sp_dc code), never on Spotify's page. */
     private var signInPrompt by mutableStateOf(false)
     private var showingLogin by mutableStateOf(false)
@@ -138,13 +140,13 @@ class MainActivity : AppCompatActivity() {
                                 com.music.spotui.data.preferences.LookPref.setChosen(this@MainActivity); showLook = false
                                 setupNeeded = com.music.spotui.ui.screens.Setup.needed(this@MainActivity)
                             })
-                            signInPrompt -> WelcomeScreen(onLogin = { token -> submitSpDc(token) }, error = loginProblem)
+                            signInPrompt -> WelcomeScreen(onLogin = { token -> submitSpDc(token) }, onBrowserLogin = { openBrowserLogin() }, error = loginProblem)
                             signedIn && setupNeeded -> com.music.spotui.ui.screens.SetupScreen(
                                 onDone = { setupNeeded = false },
                             )
                             signedIn -> if (tv) com.music.spotui.ui.tv.TvApp() else App()
                             connecting -> ConnectingScreen()
-                            else -> WelcomeScreen(onLogin = { token -> submitSpDc(token) }, error = loginProblem)
+                            else -> WelcomeScreen(onLogin = { token -> submitSpDc(token) }, onBrowserLogin = { openBrowserLogin() }, error = loginProblem)
                         }
                         // Existing users, once, right after the update: the new look, live.
                         if (signedIn && !setupNeeded && !showLook && !showingLogin && !inPip && !lookOffered) {
@@ -418,6 +420,18 @@ class MainActivity : AppCompatActivity() {
             loginProblem = true
             signInPrompt = true
         }
+    }
+
+    /**
+     * "Log in with Spotify": Spotify's own page opens inside the app, the session code it sets is
+     * read at once and given to [submitSpDc]. No code to copy, and no computer in the middle.
+     */
+    private fun openBrowserLogin() {
+        browserLogin?.dismiss()
+        browserLogin = SpDcBrowser.open(this, onCode = { code ->
+            browserLogin = null
+            submitSpDc(code)
+        })
     }
 
     private fun hideLogin() {

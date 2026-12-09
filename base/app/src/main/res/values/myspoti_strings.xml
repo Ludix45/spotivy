@@ -14,6 +14,10 @@
     <string name="welcome_code_hide">Hide the code</string>
     <string name="welcome_code_error">Spotify did not accept this code: check it and try again.</string>
     <string name="welcome_code_help">The sp_dc code is the session cookie of your Spotify account. On a computer, sign in to open.spotify.com, open the browser\'s developer tools, Application, Cookies, open.spotify.com, and copy the value of sp_dc. It stays on this phone and is only given to Spotify\'s own player.</string>
+    <string name="welcome_browser_login">Log in with Spotify</string>
+    <string name="welcome_browser_or">or paste the sp_dc code below</string>
+    <string name="welcome_browser_title">Sign in to Spotify</string>
+    <string name="welcome_browser_close">Close</string>
     <string name="remove_from_liked">Remove from Liked Songs</string>
     <string name="repeat_on">Repeat: on</string>
     <string name="repeat_one">Repeat one</string>

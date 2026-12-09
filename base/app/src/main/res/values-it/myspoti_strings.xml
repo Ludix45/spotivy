@@ -14,6 +14,10 @@
     <string name="welcome_code_hide">Nascondi il codice</string>
     <string name="welcome_code_error">Spotify non ha accettato questo codice: controllalo e riprova.</string>
     <string name="welcome_code_help">Il codice sp_dc è il cookie di sessione del tuo account Spotify. Da computer, accedi a open.spotify.com, apri gli strumenti per sviluppatori del browser, Application, Cookies, open.spotify.com e copia il valore di sp_dc. Resta su questo telefono e viene dato solo al player di Spotify.</string>
+    <string name="welcome_browser_login">Accedi con Spotify</string>
+    <string name="welcome_browser_or">oppure incolla sotto il codice sp_dc</string>
+    <string name="welcome_browser_title">Accedi a Spotify</string>
+    <string name="welcome_browser_close">Chiudi</string>
     <string name="remove_from_liked">Rimuovi dai Brani che ti piacciono</string>
     <string name="repeat_on">Ripeti: attivo</string>
     <string name="repeat_one">Ripeti brano</string>

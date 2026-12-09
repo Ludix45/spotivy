@@ -2,6 +2,11 @@
 
 Each release on GitHub shows its section below. The app shows it too when it offers the update. Every detail: [docs/CHANGELOG-full.md](docs/CHANGELOG-full.md).
 
+## 1.1.0-beta.1
+
+- 🎧 **A much bigger buffer**: the app's own player reads up to 3 minutes of a song ahead (about 50 seconds before), and keeps 12 seconds ready after a gap in the data instead of 2. Spotify's page now gets 45 seconds of buffering before the app treats it as stuck and repairs it. A short loss of the connection no longer stops the song.
+- 🔑 **Sign-in inside the app**: "Accedi con Spotify" opens Spotify's login page in a window of the app, takes the `sp_dc` code by itself and saves it. No computer and no copy. The code field stays, as a fallback.
+
 ## 1.0.0
 
 - 🔑 **Sign-in with the sp_dc code**: Spotify's web sign-in page is replaced by one field, the session code of your account (sp_dc), which is what the player itself reads. Everything else — home, library, playlists, search, podcasts, Connect, lyrics, downloads — works as before.
