@@ -74,10 +74,17 @@ jobs:
         if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
         run: ./gradlew assembleDebug
 
+      # The branch name, with its slashes turned into dashes: an artifact name cannot hold "/".
+      - name: Artifact name
+        id: artifact
+        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+        working-directory: .
+        run: echo "name=spotivy-$(printf '%s' "$GITHUB_REF_NAME" | tr '/' '-')" >> "$GITHUB_OUTPUT"
+
       - uses: actions/upload-artifact@v7
         if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
         with:
-          name: spotivy-${{ github.ref_name }}
+          name: ${{ steps.artifact.outputs.name }}
           path: base/app/build/outputs/apk/debug/*.apk
           retention-days: 14
 
