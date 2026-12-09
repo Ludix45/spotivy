@@ -24,7 +24,7 @@ class RemoteSkipTest {
         override val messages = MutableSharedFlow<String>(extraBufferCapacity = 64)
         val calls = CopyOnWriteArrayList<String>()
         override suspend fun evaluate(script: String) {
-            val m = Regex("""Myspoti\.call\((\d+), "([^"]+)", (.*)\)\.catch""", RegexOption.DOT_MATCHES_ALL).find(script) ?: return
+            val m = Regex("""Myspoti.call\((\d+), "([^"]+)", (.*)\)\.catch""", RegexOption.DOT_MATCHES_ALL).find(script) ?: return
             calls += m.groupValues[2]
             val value = if (m.groupValues[2] == "media.state") """{"paused":${!active},"muted":false,"level":1,"own":1,"time":0,"active":$active}""" else "null"
             messages.emit("""{"type":"result","id":${m.groupValues[1]},"ok":true,"value":$value}""")

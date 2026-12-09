@@ -4,7 +4,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * The JSON messages Myspoti sends a Cast device and reads from it (CastV2 namespaces), for the
+ * The JSON messages Spotivy sends a Cast device and reads from it (CastV2 namespaces), for the
  * Default Media Receiver (no registration needed, plays what an address gives).
  */
 object CastProtocol {

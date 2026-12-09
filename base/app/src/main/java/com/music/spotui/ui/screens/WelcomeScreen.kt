@@ -119,8 +119,8 @@ fun WelcomeScreen(onLogin: (String) -> Unit, onBrowserLogin: () -> Unit = {}, er
                         .background(tone(0xFF181818)),
                 )
                 Spacer(Modifier.height(28.dp))
-                Text("Spotify", color = AppText, fontFamily = AppSans, fontWeight = FontWeight.ExtraBold, fontSize = 40.sp,
-                    modifier = Modifier.rise(1))
+                Text(stringResource(R.string.app_name), color = AppText, fontFamily = AppSans, fontWeight = FontWeight.ExtraBold,
+                    fontSize = 40.sp, modifier = Modifier.rise(1))
                 Spacer(Modifier.height(12.dp))
                 Box(Modifier.rise(2)) { Features() }
             }
@@ -222,7 +222,7 @@ internal fun Glow(modifier: Modifier = Modifier, alpha: Float = 0.30f) {
     }
 }
 
-/** "Your music," then what Myspoti adds to it, one feature after the other. */
+/** "Your music," then what Spotivy adds to it, one feature after the other. */
 @Composable
 private fun Features() {
     val features = listOf(

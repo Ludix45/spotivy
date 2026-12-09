@@ -356,7 +356,7 @@ object Extensions {
         origin: app.myspoti.extensions.Origin? = null, accepted: Boolean = true,
     ) = withContext(Dispatchers.IO) {
         val id = p.manifest.id
-        ExtensionUpdates.blocked(id, p.sha256)?.let { throw ExtensionException("blocked by Myspoti: ${it.reason.ifBlank { "no reason given" }}") }
+        ExtensionUpdates.blocked(id, p.sha256)?.let { throw ExtensionException("blocked by Spotivy: ${it.reason.ifBlank { "no reason given" }}") }
         // Under the extension's start lock: a start racing this update never sees the new package
         // beside the old entry (it read as "changed on the phone" and turned the extension off).
         val (e, before) = synchronized(startLocks.getOrPut(id) { Any() }) {
@@ -418,7 +418,7 @@ object Extensions {
     fun setEnabled(id: String, on: Boolean, clashes: List<Clash> = emptyList(), keepNew: (Clash) -> Boolean = { true }) = scope.launch {
         val e = _registry.value.find(id) ?: return@launch
         if (on) {
-            ExtensionUpdates.blocked(id, e.sha256)?.let { return@launch disable(id, "blocked by Myspoti: ${it.reason.ifBlank { "no reason given" }}") }
+            ExtensionUpdates.blocked(id, e.sha256)?.let { return@launch disable(id, "blocked by Spotivy: ${it.reason.ifBlank { "no reason given" }}") }
             // The user kept the one it conflicts with: it stays off.
             if (Clashes.apply(_registry.value, id, clashes, keepNew).second) return@launch
             update { Clashes.apply(it, id, clashes, keepNew).first }
@@ -1329,7 +1329,7 @@ object Extensions {
         }
     }
 
-    /** What is playing now, in the player that plays (Myspoti's own, or the Web Player); null: nothing. */
+    /** What is playing now, in the player that plays (Spotivy's own, or the Web Player); null: nothing. */
     private fun playbackSnapshot(): PlaybackTracker.Snapshot? {
         // A song shown loading while the extensions are asked for it does not play yet.
         if (SongPlayer.routing) return null
@@ -1372,7 +1372,7 @@ object Extensions {
         return if (offline != null) PlaybackEvent.ORIGIN_DOWNLOAD to offline.providerId else PlaybackEvent.ORIGIN_LOCAL_FILE to null
     }
 
-    /** The song playing in Myspoti, as hooks receive it. */
+    /** The song playing in Spotivy, as hooks receive it. */
     fun currentTrack(): TrackInfo? {
         val t = runCatching { SongPlayer.currentLyricsTrack() }.getOrNull() ?: return null
         return trackInfo(t.trackId, t.title, t.artist, t.album, t.durationMs, t.coverUrl)
@@ -1484,7 +1484,7 @@ object Extensions {
         if (runtimes.containsKey(e.id)) { if (runningSha[e.id] == e.sha256) return else stop(e.id) }
         val p = pkg(e.id) ?: return disable(e.id, "its package is missing")
         if (p.sha256 != e.sha256) return disable(e.id, "its package changed on the phone")
-        ExtensionUpdates.blocked(e.id, e.sha256)?.let { return disable(e.id, "blocked by Myspoti: ${it.reason.ifBlank { "no reason given" }}") }
+        ExtensionUpdates.blocked(e.id, e.sha256)?.let { return disable(e.id, "blocked by Spotivy: ${it.reason.ifBlank { "no reason given" }}") }
         // Unticked back when the prompt allowed it: it waits for the user's OK on its page.
         if (Grants.refused(e, p.manifest).isNotEmpty()) return disable(e.id, "it waits for your OK on its page")
         var rt = ExtensionRuntime(p.manifest, p.script, AndroidHost, e.granted)
@@ -1684,11 +1684,11 @@ object Extensions {
                 if (!Extensions.mirror.disable(extensionId)) return "null"
                 try { return dispatcher.execute(call) } finally { Extensions.mirrorEndedBy(extensionId) }
             }
-            // Myspoti's own Connect mirror has the page already ("Count extension plays on Spotify"): it wins.
+            // Spotivy's own Connect mirror has the page already ("Count extension plays on Spotify"): it wins.
             // A download mirrored by "Sync downloaded songs with Spotify" gives way instead, as before that setting.
             val download = com.music.spotui.di.ConnectMirror.mirrorsDownload
             if (com.music.spotui.di.ConnectMirror.running && !download) {
-                val why = "setLocalMute: Myspoti already plays this song on Spotify (Count extension plays on Spotify)"
+                val why = "setLocalMute: Spotivy already plays this song on Spotify (Count extension plays on Spotify)"
                 Extensions.log(extensionId, "refused: $why"); throw IllegalStateException(why)
             }
             if (!arbitrate(extensionId, "setLocalMute")) return "null"

@@ -23,7 +23,7 @@ import kotlinx.coroutines.sync.withLock
 /**
  * "Count extension plays on Spotify": while the local player plays a song an extension streams, the
  * Web Player plays the same Spotify song at the same place, unheard and at its lowest quality. The
- * phone stays one Spotify Connect device whatever makes the sound: Spotify's apps (and Myspoti on
+ * phone stays one Spotify Connect device whatever makes the sound: Spotify's apps (and Spotivy on
  * another phone) see the song and command it. Their pause, seek or skip reach the page, whose state
  * the local player follows here; the phone's own controls drive the local player as before, and the
  * page follows it. The play is the page's own, counted by Spotify as any other: the app reports
@@ -515,7 +515,7 @@ object ConnectMirror {
     /** Playback was handed to another device and has not come back to play here yet (see [onEngine]). */
     val waitsBack: Boolean get() = handedAway
 
-    /** Myspoti moves playback to another device: the mirror ends there (the transfer moves the song). */
+    /** Spotivy moves playback to another device: the mirror ends there (the transfer moves the song). */
     fun leaving(device: String) {
         if (stop("playback moved to $device", pausePage = false)) handedAway = true
     }
@@ -577,7 +577,7 @@ object ConnectMirror {
 
     /**
      * A state of the engine while no local player plays (SongPlayer.applyState). [moved]: it started
-     * or changed song; [intended]: Myspoti asked for it. Playback back on this phone, or moved here
+     * or changed song; [intended]: Spotivy asked for it. Playback back on this phone, or moved here
      * by another device, goes back through the extensions (the mirror starts with the local player).
      */
     fun onEngine(s: PlayerState, moved: Boolean, intended: Boolean) {

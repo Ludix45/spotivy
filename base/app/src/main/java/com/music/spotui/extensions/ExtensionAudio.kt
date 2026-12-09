@@ -16,7 +16,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import java.util.concurrent.ConcurrentHashMap
 
 /**
- * The `audio-source` hook: a list's songs play in Myspoti's own player, like downloads, from
+ * The `audio-source` hook: a list's songs play in Spotivy's own player, like downloads, from
  * where an extension says their audio is (docs/extensions/API.md §3). Each song is a
  * `myspoti-ext://track/<id>?…` item; the player's data source ([resolve]) asks the extensions
  * when it opens it, on its loading thread. A song no extension has audio for is played by Spotify.

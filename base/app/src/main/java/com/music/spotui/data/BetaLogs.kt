@@ -8,7 +8,7 @@ import java.util.Locale
 
 /**
  * The app's own Logcat lines of the last minutes, for beta testers to paste in a bug report:
- * only Myspoti's own tags and crashes (not the system's codec, window and WebView chatter),
+ * only Spotivy's own tags and crashes (not the system's codec, window and WebView chatter),
  * without the lines that repeat with no news.
  * An app can always read its own process's logs; nothing leaves the phone unless the user
  * copies or shares the text. Tokens, e-mails and account ids are masked.
@@ -31,7 +31,7 @@ object BetaLogs {
         header + sanitize(useful(text)).takeLast(MAX_CHARS)
     }
 
-    /** The app's log tags (Myspoti = the Web Player bridge). */
+    /** The app's log tags (Spotivy = the Web Player bridge). */
     private val TAGS = listOf(
         "Spotivy", "MspPlayer", "Api", "player", "Offline", "OfflineLists", "Extensions",
         "DashFlacRemux", "SpotifySync", "LyricsApi", "LyricTranslate", "MusicVideo",
@@ -51,7 +51,8 @@ object BetaLogs {
         var lastStatus = ""
         return text.lineSequence().filter { line ->
             if (noise.any { it.containsMatchIn(line) }) return@filter false
-            val status = line.substringAfter(" status ", "").takeIf { line.contains(" Myspoti : status ") }
+            // The tag was "Myspoti" before the rename: the logs of an older build read the same.
+            val status = line.substringAfter(" status ", "").takeIf { line.contains(" Spotivy : status ") || line.contains(" Myspoti : status ") }
             if (status != null) { if (status == lastStatus) return@filter false; lastStatus = status }
             true
         }.joinToString("\n")

@@ -2,8 +2,9 @@
 
 Each release on GitHub shows its section below. The app shows it too when it offers the update. Every detail: [docs/CHANGELOG-full.md](docs/CHANGELOG-full.md).
 
-## 1.1.0-beta.1
+## 1.1.0-beta.2
 
+- 🔤 **A new mark**: the green wave of Myspoti becomes a green S, the letter of Spotivy, on the same dark tile. The launcher icon, the four colour variants, the TV banner and the logo files all change with it, and "Spotify" and the old name are gone from every screen.
 - 🎧 **A much bigger buffer**: the app's own player reads up to 3 minutes of a song ahead (about 50 seconds before), and keeps 12 seconds ready after a gap in the data instead of 2. Spotify's page now gets 45 seconds of buffering before the app treats it as stuck and repairs it. A short loss of the connection no longer stops the song.
 - 🔑 **Sign-in inside the app**: "Accedi con Spotify" opens Spotify's login page in a window of the app, takes the `sp_dc` code by itself and saves it. No computer and no copy. The code field stays, as a fallback.
 

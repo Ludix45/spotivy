@@ -10,7 +10,7 @@ import kotlin.random.Random
  *
  * Every install used to announce the very same user agent and client hints — the same Chrome build,
  * the same Linux version. That is a **group** signature: one rule on Spotify's side would have
- * covered every Myspoti at once, and blocking one profile would have blocked them all. Each install
+ * covered every Spotivy at once, and blocking one profile would have blocked them all. Each install
  * draws its own values once and keeps them; within a run nothing changes (no browser changes its own
  * version between two requests).
  *

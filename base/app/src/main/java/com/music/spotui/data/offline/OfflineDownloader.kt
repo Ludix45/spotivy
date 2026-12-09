@@ -34,7 +34,7 @@ import java.util.concurrent.ConcurrentHashMap
  * Downloads songs for offline listening. Spotify only gives the track (title, artist,
  * duration, ISRC); where the audio file is, and that it is the right recording, is the job
  * of a `download-source` extension (docs/extensions/API.md §3), which answers the files it
- * has, best first. Myspoti then:
+ * has, best first. Spotivy then:
  *
  * 1. fetches the first file that works (a FLAC, a DASH manifest of FLAC frames joined
  *    into one FLAC, or an M4A / MP3);
@@ -334,7 +334,7 @@ object OfflineDownloader {
             // The audio is complete on disk from here on: "stop all" must not interrupt this last
             // part, or the file would stay out of the index and be swept as a stray at startup.
             return withContext(NonCancellable) {
-                // Kept encrypted: the file only plays in Myspoti, on this phone.
+                // Kept encrypted: the file only plays in Spotivy, on this phone.
                 runInterruptible(Dispatchers.IO) { OfflineCrypto.encryptInPlace(Graph.app, out) }
                 val cover = runCatching {
                     val c = File(OfflineStore.coverDir, "${r.trackId}.jpg")
