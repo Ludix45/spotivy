@@ -1,7 +1,7 @@
 /*
  * Adapted from BitChord (https://github.com/kushagrasinghx/BitChord), GPL-3.0-or-later,
  * sharedUi/src/jvmSharedMain/kotlin/com/music/bitchord/ui/screens/HomeScreen.kt at edc1e6f.
- * The sheet's rows are those of Myspoti's Classic Home profile sheet. Modified for Myspoti, 2026-10.
+ * The sheet's rows are those of Spotivy's Classic Home profile sheet. Modified for Spotivy, 2026-10.
  */
 package com.music.spotui.ui.immersive.screens
 

@@ -1,6 +1,6 @@
 # Look-only extensions (`ui.style`)
 
-A look-only extension changes how Myspoti looks, nothing else: colours, parts of the app it hides,
+A look-only extension changes how Spotivy looks, nothing else: colours, parts of the app it hides,
 the order of the Classic tabs, the text size and a few fixed blocks on Home. Everything is
 **declared** in `manifest.json` under `ui`; the extension never draws and needs no code. The app
 applies the look on its own pages, with its own fonts, icons and spacing.
@@ -125,7 +125,7 @@ own look back at once.
 
 ## 5. Compatibility
 
-- `ui.style` and `ui` are new: an older Myspoti refuses a package that lists `ui.style` (an unknown
+- `ui.style` and `ui` are new: an older Spotivy refuses a package that lists `ui.style` (an unknown
   action), so set `minAppVersion` to the first release that has it if you publish one.
 - A manifest with a `ui` object but without the `ui.style` action installs as before and its `ui`
   is ignored (`check` warns): `ui` was an unknown key until now, and unknown keys are ignored.

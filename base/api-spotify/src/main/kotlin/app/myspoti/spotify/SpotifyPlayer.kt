@@ -2688,8 +2688,12 @@ class SpotifyPlayer(private val bridge: Bridge, private val scope: CoroutineScop
         private const val WATCH_IDLE_TICK_MS = 4_000L
         /** The shortest look when a stall is due: the media element still moves visibly in it (over 0.25 s). */
         private const val DUE_TICK_MIN_MS = 500L
-        /** Buffering longer than this on one song is a stall, not a slow network. */
-        const val BUFFERING_STALL_MS = 25_000L
+        /**
+         * Buffering longer than this on one song is a stall, not a slow network. Generous on
+         * purpose: a short loss of the connection (a tunnel, a lift, a weak signal) must not throw
+         * the song away with a reload, which is what a repair does. [STUCK_MS] comes off it.
+         */
+        const val BUFFERING_STALL_MS = 45_000L
         /** An ad still there after a reload: tries at playing on before the next reload. */
         const val AD_SKIPS_AFTER_RELOAD = 2
         /** An ad break the page has said nothing about for this long is read again (see [watchStalls]). */

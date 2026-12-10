@@ -1,6 +1,6 @@
 # api-spotify
 
-Spotify implementation of the Myspoti API (`:api`), on top of the official Web Player.
+Spotify implementation of the Spotivy API (`:api`), on top of the official Web Player.
 
 ## Modules
 

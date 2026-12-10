@@ -44,7 +44,7 @@ internal object TvQr {
 }
 
 /**
- * The ways to support Myspoti, at the end of Home. A TV has no browser to send anyone to, so the links
+ * The ways to support Spotivy, at the end of Home. A TV has no browser to send anyone to, so the links
  * are codes for the phone. The block can take the focus, or the remote could never scroll down to it.
  */
 @Composable

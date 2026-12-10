@@ -303,7 +303,7 @@ object AutoBrowser {
         return out
     }
 
-    /** Voice search ("play X on Myspoti"): the best matching track. */
+    /** Voice search ("play X on Spotivy"): the best matching track. */
     suspend fun playFromSearch(query: String): Boolean {
         // A cold start asks before the page is up: waiting gives the answer, returning at
         // once would tell the driver nothing matched.

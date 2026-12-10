@@ -29,7 +29,7 @@ private class RecordingHost(val reply: (JsonObject) -> JsonElement) : BridgeHost
     override val messages = MutableSharedFlow<String>(extraBufferCapacity = 64)
 
     override suspend fun evaluate(script: String) {
-        val m = Regex("""Myspoti\.call\((\d+), "([^"]+)", (.*)\)\.catch""").find(script) ?: return
+        val m = Regex("""Myspoti.call\((\d+), "([^"]+)", (.*)\)\.catch""").find(script) ?: return
         val args = Bridge.json.parseToJsonElement(m.groupValues[3]).jsonObject
         calls += args
         messages.emit("""{"type":"result","id":${m.groupValues[1]},"ok":true,"value":${reply(args)}}""")

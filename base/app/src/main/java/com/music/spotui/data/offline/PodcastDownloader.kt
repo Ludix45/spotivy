@@ -283,7 +283,7 @@ object PodcastDownloader {
         // Complete on disk from here on: "stop" must not leave a file outside the index
         // (it would be swept as a stray at the next start).
         return withContext(NonCancellable) {
-            // Kept encrypted, like every download: it only plays in Myspoti, on this phone.
+            // Kept encrypted, like every download: it only plays in Spotivy, on this phone.
             runInterruptible(Dispatchers.IO) { OfflineCrypto.encryptInPlace(Graph.app, out) }
             val cover = runCatching {
                 val c = File(OfflineStore.coverDir, "$base.jpg")

@@ -134,7 +134,7 @@ fun activeDeviceIcon(): ImageVector {
 }
 
 /**
- * Where the sound comes from while Myspoti's own player plays a song (an extension's stream: its
+ * Where the sound comes from while Spotivy's own player plays a song (an extension's stream: its
  * name and the quality it announced; a download; Spotify's codec and bitrate), shown under the
  * output device; "" while a song is being asked for or on another device.
  */
@@ -278,7 +278,7 @@ fun DevicesSheet(onDismiss: () -> Unit) {
             }
             // Spotify Connect devices of the network that are not logged in to the account yet.
             com.music.spotui.connect.LanDeviceRows()
-            // Cast devices, for Myspoti's own songs (Spotify's go through Spotify Connect above).
+            // Cast devices, for Spotivy's own songs (Spotify's go through Spotify Connect above).
             com.music.spotui.cast.CastDeviceRows(onDismiss)
             JamSection(onDismiss)
             // Bluetooth: pair or pick headphones and speakers in the system settings.

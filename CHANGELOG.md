@@ -2,6 +2,24 @@
 
 Each release on GitHub shows its section below. The app shows it too when it offers the update. Every detail: [docs/CHANGELOG-full.md](docs/CHANGELOG-full.md).
 
+## 1.1.0
+
+- 🎨 **A new mark**: a white ring on the dark tile, with the green sound wave of Spotivy across it. The launcher icon, the four colour variants, the TV banner and the logo files all change with it.
+- 🔑 **Sign-in that gets through**: Spotify's page said "Oops! Something went wrong" after the email, because it saw a browser inside an app. The page now sees a plain Chrome, opens the player first, and keeps the cookies it sets. A **Reload** button sits at the top, with a line that says what to turn off when Spotify still refuses. The `sp_dc` code field stays as the sure way in.
+- 🧱 **No more text under a button**: the sign-in parts sit under the words now, in one column that scrolls on a short screen. The "Log in with Spotify" button no longer covers the name and the features.
+- 🎧 **A much bigger buffer**: the app's own player reads up to 3 minutes of a song ahead (about 50 seconds before), and keeps 12 seconds ready after a gap in the data instead of 2. Spotify's page now gets 45 seconds of buffering before the app treats it as stuck and repairs it. A short loss of the connection no longer stops the song.
+
+## 1.1.0-beta.3
+
+- 🔑 **Sign-in that gets through**: Spotify's page said "Oops! Something went wrong" after the email, because it saw a browser inside an app. The page now sees a plain Chrome, opens the player first, and keeps the cookies it sets. A **Reload** button sits at the top, with a line that says what to turn off when Spotify still refuses.
+- 🧱 **No more text under a button**: the sign-in parts sit under the words now, in one column that scrolls on a short screen. The "Log in with Spotify" button no longer covers the name and the features.
+
+## 1.1.0-beta.2
+
+- 🔤 **A new mark**: the green wave of Myspoti becomes a green S, the letter of Spotivy, on the same dark tile. The launcher icon, the four colour variants, the TV banner and the logo files all change with it, and "Spotify" and the old name are gone from every screen.
+- 🎧 **A much bigger buffer**: the app's own player reads up to 3 minutes of a song ahead (about 50 seconds before), and keeps 12 seconds ready after a gap in the data instead of 2. Spotify's page now gets 45 seconds of buffering before the app treats it as stuck and repairs it. A short loss of the connection no longer stops the song.
+- 🔑 **Sign-in inside the app**: "Accedi con Spotify" opens Spotify's login page in a window of the app, takes the `sp_dc` code by itself and saves it. No computer and no copy. The code field stays, as a fallback.
+
 ## 1.0.0
 
 - 🔑 **Sign-in with the sp_dc code**: Spotify's web sign-in page is replaced by one field, the session code of your account (sp_dc), which is what the player itself reads. Everything else — home, library, playlists, search, podcasts, Connect, lyrics, downloads — works as before.

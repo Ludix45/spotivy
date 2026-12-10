@@ -21,6 +21,8 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -82,7 +84,7 @@ import kotlin.math.sin
  * and the field rise into place one after the other, over a soft green light that drifts.
  */
 @Composable
-fun WelcomeScreen(onLogin: (String) -> Unit, error: Boolean = false) {
+fun WelcomeScreen(onLogin: (String) -> Unit, onBrowserLogin: () -> Unit = {}, error: Boolean = false) {
     // The code as typed, and whether it is shown (it is a session secret: masked by default).
     var token by remember { mutableStateOf("") }
     var showCode by remember { mutableStateOf(false) }
@@ -98,13 +100,19 @@ fun WelcomeScreen(onLogin: (String) -> Unit, error: Boolean = false) {
     }
     Box(Modifier.fillMaxSize().background(AppBackground)) {
         Glow(Modifier.fillMaxSize())
-        Box(Modifier.fillMaxSize().systemBarsPadding().padding(horizontal = 28.dp, vertical = 24.dp)) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
-                modifier = Modifier.fillMaxWidth().align(Alignment.Center).padding(bottom = 120.dp),
-            ) {
-                Image(
+        // One column from top to bottom: the sign-in parts sit under the words, never over them.
+        // A short screen scrolls instead of pushing one part onto another.
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Top,
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .systemBarsPadding()
+                .padding(horizontal = 28.dp, vertical = 24.dp),
+        ) {
+            Spacer(Modifier.height(8.dp))
+            Image(
                     painter = painterResource(R.drawable.ic_launcher_foreground),
                     contentDescription = null,
                     modifier = Modifier
@@ -118,16 +126,34 @@ fun WelcomeScreen(onLogin: (String) -> Unit, error: Boolean = false) {
                         .clip(RoundedCornerShape(32.dp))
                         .background(tone(0xFF181818)),
                 )
-                Spacer(Modifier.height(28.dp))
-                Text("Spotify", color = AppText, fontFamily = AppSans, fontWeight = FontWeight.ExtraBold, fontSize = 40.sp,
-                    modifier = Modifier.rise(1))
-                Spacer(Modifier.height(12.dp))
-                Box(Modifier.rise(2)) { Features() }
-            }
+            Spacer(Modifier.height(28.dp))
+            Text(stringResource(R.string.app_name), color = AppText, fontFamily = AppSans, fontWeight = FontWeight.ExtraBold,
+                fontSize = 40.sp, modifier = Modifier.rise(1))
+            Spacer(Modifier.height(12.dp))
+            Box(Modifier.rise(2)) { Features() }
+            Spacer(Modifier.height(28.dp))
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.fillMaxWidth().align(Alignment.BottomCenter).rise(3),
+                modifier = Modifier.fillMaxWidth().rise(3),
             ) {
+                // The easy way: Spotify's own page inside the app takes the session code by itself.
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp)
+                        .pressable(0.96f, onClick = onBrowserLogin)
+                        .clip(RoundedCornerShape(50))
+                        .background(Color.White),
+                ) {
+                    Text(stringResource(R.string.welcome_browser_login), color = Color.Black, fontFamily = AppSans,
+                        fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                }
+                Text(
+                    stringResource(R.string.welcome_browser_or),
+                    color = AppText.copy(alpha = 0.6f), fontFamily = AppSans, fontSize = 13.sp,
+                    textAlign = TextAlign.Center, modifier = Modifier.padding(top = 10.dp, bottom = 10.dp),
+                )
                 Text(
                     stringResource(R.string.welcome_code_title),
                     color = AppText.copy(alpha = 0.85f), fontFamily = AppSans, fontWeight = FontWeight.Bold,
@@ -204,7 +230,7 @@ internal fun Glow(modifier: Modifier = Modifier, alpha: Float = 0.30f) {
     }
 }
 
-/** "Your music," then what Myspoti adds to it, one feature after the other. */
+/** "Your music," then what Spotivy adds to it, one feature after the other. */
 @Composable
 private fun Features() {
     val features = listOf(

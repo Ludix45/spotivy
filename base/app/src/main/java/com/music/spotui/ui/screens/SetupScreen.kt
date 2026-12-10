@@ -84,7 +84,7 @@ import com.music.spotui.ui.immersive.Immersive
 import com.music.spotui.ui.navigation.isImmersive
 
 /**
- * Shown once after signing in: what Myspoti needs from the phone, each with its own button.
+ * Shown once after signing in: what Spotivy needs from the phone, each with its own button.
  * Nothing is required; "Continue" goes on with whatever was allowed.
  */
 object Setup {
@@ -109,7 +109,7 @@ private fun granted(context: Context, permission: String) =
 @Composable
 fun SetupScreen(onDone: () -> Unit) {
     val context = LocalContext.current
-    // How Myspoti works (first setup only), the look, the sound quality, the permissions, then the
+    // How Spotivy works (first setup only), the look, the sound quality, the permissions, then the
     // extensions (last, so the end of the setup leads straight to their page); each skipped when
     // done before an update. Every step after the look is drawn in the look chosen there.
     val needPerms = remember { !Setup.permissionsDone(context) }
@@ -244,7 +244,7 @@ private fun PermissionsStep(onNext: () -> Unit) {
     }
 }
 
-/** Onboarding, step one: how Myspoti streams and saves music (changed later in Settings). */
+/** Onboarding, step one: how Spotivy streams and saves music (changed later in Settings). */
 @Composable
 private fun QualityStep(onNext: () -> Unit) {
     Column(
@@ -259,7 +259,7 @@ private fun QualityStep(onNext: () -> Unit) {
     }
 }
 
-/** First setup, step one: what Myspoti is made of, in three cards. */
+/** First setup, step one: what Spotivy is made of, in three cards. */
 @Composable
 private fun IntroStep(onNext: () -> Unit) {
     Column(

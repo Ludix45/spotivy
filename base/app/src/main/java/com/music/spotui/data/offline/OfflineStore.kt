@@ -88,7 +88,7 @@ sealed interface OfflineStatus {
 
 /**
  * Downloaded songs. Files live in the app's private storage (filesDir/offline), so
- * only Myspoti plays them: they are not in the phone's Music folder or MediaStore.
+ * only Spotivy plays them: they are not in the phone's Music folder or MediaStore.
  */
 object OfflineStore {
     private lateinit var root: File

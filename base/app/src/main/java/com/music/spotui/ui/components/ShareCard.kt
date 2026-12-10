@@ -22,7 +22,7 @@ import java.io.File
 
 /**
  * "Share as image": a 1080x1920 story card (blurred cover background, large cover, title,
- * artist, Myspoti wordmark) written to cache/shared/ and handed out through the FileProvider,
+ * artist, Spotivy wordmark) written to cache/shared/ and handed out through the FileProvider,
  * so Instagram / WhatsApp stories and the like can pick it up.
  */
 object ShareCard {

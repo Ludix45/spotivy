@@ -192,7 +192,7 @@ private fun check(dir: File) {
     }
     m.categoryWarning()?.let { println("! $it") }
     println("In the store: ${m.category().key}${if (m.category == null) " (set \"category\" to choose)" else ""}" +
-        (m.minAppVersion?.let { ", Myspoti $it or newer" } ?: "") + (if (m.tags.isNotEmpty()) ", tags ${m.tags}" else ""))
+        (m.minAppVersion?.let { ", Spotivy $it or newer" } ?: "") + (if (m.tags.isNotEmpty()) ", tags ${m.tags}" else ""))
     if (problems.isNotEmpty() || fieldProblems.isNotEmpty()) exitProcess(1)
 }
 

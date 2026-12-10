@@ -1407,7 +1407,7 @@ fun PlayerConnectRow(
                     maxLines = 1,
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                 )
-                // What the sound is when Myspoti's own player plays it (an extension's stream, a
+                // What the sound is when Spotivy's own player plays it (an extension's stream, a
                 // download); a tap opens what plays and its quality.
                 val source = com.music.spotui.ui.components.playingSourceLabel()
                 var quality by remember { mutableStateOf(false) }

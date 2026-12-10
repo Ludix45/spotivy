@@ -188,7 +188,7 @@ object SongPlayer {
      */
     private fun waiting(s: PlayerState) = s.isBuffering || soundStalled || (playing && s.isPaused)
 
-    /** Myspoti itself asked the engine to play lately (a pick, a play, a skip): not another device's doing. */
+    /** Spotivy itself asked the engine to play lately (a pick, a play, a skip): not another device's doing. */
     fun engineIntended(): Boolean =
         SystemClock.elapsedRealtime() < wantPlayingUntil || pendingTrackId != null || resumeWhenReady
 
@@ -749,7 +749,7 @@ object SongPlayer {
             prev = s.previous?.let(::songOf),
             next = s.next?.let(::songOf),
         )
-        // Started or moved on without Myspoti asking (another device, a transfer back here): the
+        // Started or moved on without Spotivy asking (another device, a transfer back here): the
         // Connect mirror sends it back through the extensions. After this state's own follow-ups.
         val moved = trackChanged || (!wasPlaying && playing)
         if (moved || ConnectMirror.waitsBack) {
@@ -774,7 +774,7 @@ object SongPlayer {
         val state = boundState ?: return
         val holding = SystemClock.elapsedRealtime() < shuffleWantedUntil
         if (holding && s.shuffle == shuffleWanted) shuffleWantedUntil = 0L
-        // Myspoti's shuffle plays the list in its own order with Spotify's off: shown on.
+        // Spotivy's shuffle plays the list in its own order with Spotify's off: shown on.
         val trusted = !holding || s.shuffle == shuffleWanted
         val dealt = AppShuffle.onPage(s.contextUri.orEmpty(), uri, s.shuffle, trusted)
         if (trusted) state.shuffle.value = s.shuffle || dealt
@@ -1634,7 +1634,7 @@ object SongPlayer {
             if (np.uri.startsWith(SPOTIFY_TRACK_PREFIX)) app.myspoti.host.android.Logbook.log("audio: resume of $id on Spotify: $why")
             // Resumed here while another device played: Spotify brings it to this phone first, and
             // once it plays here the extensions take it on (reported: back from a Connect device,
-            // the song stayed on Spotify; the mirror's own rule skips a move Myspoti asked for).
+            // the song stayed on Spotify; the mirror's own rule skips a move Spotivy asked for).
             if (_activeDevice.value != null && !restoredLocal && ext.hasAudioSource()) resumeAfterPull = id to SystemClock.elapsedRealtime()
             return false
         }
@@ -1728,7 +1728,7 @@ object SongPlayer {
         if (resumeThroughExtensions(wasLocal)) { Haptics.click(); return }
         // Smart shuffle was turned off while paused: the list's order comes back as it plays on.
         plainOrderDue?.let { if (restorePlainOrder(it)) return }
-        // Myspoti's shuffle turned on or off while paused: the song goes on in the list's new order.
+        // Spotivy's shuffle turned on or off while paused: the song goes on in the list's new order.
         if (AppShuffle.resume()) { Haptics.click(); return }
         Haptics.click(); intendPlaying(); playing = true; positionAt = SystemClock.elapsedRealtime()
         // Loading until the page plays: the clock ran from the tap before, over silence when the
@@ -2150,7 +2150,7 @@ object SongPlayer {
         pushNotification(null, boundState?.likeState?.value ?: false)
     }
 
-    /** Spotify's own shuffle, set on the page (Myspoti's, [AppShuffle], keeps it off). */
+    /** Spotify's own shuffle, set on the page (Spotivy's, [AppShuffle], keeps it off). */
     internal fun setPageShuffle(on: Boolean) {
         shuffleWanted = on
         shuffleWantedUntil = SystemClock.elapsedRealtime() + SHUFFLE_HOLD_MS
@@ -2577,7 +2577,7 @@ object SongPlayer {
     }
 
     /**
-     * The other device picked in Myspoti to play on; null: this phone. Kept over a restart of the
+     * The other device picked in Spotivy to play on; null: this phone. Kept over a restart of the
      * app (a day at most): forgotten, the first skip after the app came back took the device for one
      * that took playback by itself and pulled the music back to the phone (B12, reported: "I skip a
      * song and the audio starts playing through the phone").
@@ -2607,7 +2607,7 @@ object SongPlayer {
 
     /**
      * Another device took playback without being picked here (the Spotify app opened on the
-     * same account, for instance): Myspoti's play, skip and previous then drove that device,
+     * same account, for instance): Spotivy's play, skip and previous then drove that device,
      * where a free account's commands are refused. The music comes back to this phone first.
      */
     /** When [takeBackPlayback] last read the device list; 0 = never read (read it now). */
@@ -2681,7 +2681,7 @@ object SongPlayer {
         Haptics.confirm()
         chosenRemote = if (device.isSelf) null else device.id
         _activeDevice.value = if (device.isSelf) null else device
-        // A downloaded or streamed song plays in Myspoti's own player, which no other device can
+        // A downloaded or streamed song plays in Spotivy's own player, which no other device can
         // reach: the device gets the same Spotify song, list and place, played by Spotify.
         val trackId = currentTrackId
         if (!device.isSelf && LocalPlayer.active.value && trackId.isNotBlank()) {

@@ -252,7 +252,7 @@ class WebPlayerHost(private val context: Context) : BridgeHost {
         // The WebView stamps every request the page makes with "X-Requested-With: <our package>".
         // No browser does that, and it is measured on the wire ([tools/cdp.py] --trace --headers):
         // it rode on the audio files themselves and on Spotify's telemetry, so a single rule on
-        // Spotify's side would flag every Myspoti install. The androidx API was made to allow that
+        // Spotify's side would flag every Spotivy install. The androidx API was made to allow that
         // header for a few origins; an empty allowlist is what suppresses it everywhere.
         if (androidx.webkit.WebViewFeature.isFeatureSupported(androidx.webkit.WebViewFeature.REQUESTED_WITH_HEADER_ALLOW_LIST)) {
             androidx.webkit.WebSettingsCompat.setRequestedWithHeaderOriginAllowList(settings, emptySet())
@@ -1018,7 +1018,7 @@ class WebPlayerHost(private val context: Context) : BridgeHost {
     fun unload() = main.post { loadAsked = false; view.loadUrl("about:blank") }
 
     companion object {
-        /** Logcat tag of the engine: `adb logcat -s Myspoti`. */
+        /** Logcat tag of the engine: `adb logcat -s Spotivy`. */
         const val LOG = "Spotivy"
         const val PLAYER_URL = "https://open.spotify.com/"
         private val PLAYER_ROOT = Regex("""https://open\.spotify\.com/intl-[a-z]{2,3}(?:-[a-zA-Z]{2,4})?/""")

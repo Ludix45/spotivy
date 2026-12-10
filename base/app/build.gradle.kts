@@ -33,7 +33,7 @@ android {
 
     // Two channels that install side by side: betas ("2.0.0-beta.3") stay "app.myspoti",
     // signed with the first key, as "Spotivy Beta"; releases are "app.myspoti.stable",
-    // signed with their own key, as "Myspoti".
+    // signed with their own key, as "Spotivy".
     // Local builds (no version given) are on the beta side, like the phone test builds.
     val version = (findProperty("appVersionName") as String?) ?: "1.0.0"
     // "-beta" as in UpdateChecker.isBeta, one predicate for the app id, the label and the log stripping.
@@ -114,7 +114,7 @@ android {
         }
     }
     // One build, every APK a release carries (named by collectApks below): one per ABI, and the
-    // universal one (both ABIs). x86 is left out: no phone or TV Myspoti targets runs it.
+    // universal one (both ABIs). x86 is left out: no phone or TV Spotivy targets runs it.
     splits {
         abi {
             isEnable = findProperty("abis") == null
@@ -141,7 +141,7 @@ dependencies {
     implementation("sh.calvin.reorderable:reorderable:3.1.0")
     // Jam: scan the invite QR code (Google code scanner, no camera permission).
     implementation("com.google.android.gms:play-services-code-scanner:16.1.0")
-    // Myspoti TV: the support links as QR codes (Apache-2.0), the encoder alone.
+    // Spotivy TV: the support links as QR codes (Apache-2.0), the encoder alone.
     implementation("com.google.zxing:core:3.5.3")
     testImplementation("junit:junit:4.13.2")
     // The real org.json in unit tests (android.jar only has stubs).

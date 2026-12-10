@@ -180,7 +180,7 @@ object MirrorRules {
     /**
      * Whether a song the engine plays heard on this phone goes back to the extensions (and so to the
      * mirror): Connect playback came back here after the mirror had handed it away ([handedAway]), or
-     * another device moved the engine here (a resume, a skip, a pick: [moved]) without Myspoti having
+     * another device moved the engine here (a resume, a skip, a pick: [moved]) without Spotivy having
      * asked for it ([intended]). Only while it plays here ([playingHere]) with the setting [on], and
      * never while the device list says another device is the active one ([activeElsewhere]): the
      * page then shows that device's song as playing (another install of the app that resumed it),
