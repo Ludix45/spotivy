@@ -13,6 +13,9 @@ import android.view.Gravity
 import android.view.KeyEvent
 import android.view.ViewGroup
 import android.webkit.CookieManager
+import android.webkit.WebChromeClient
+import android.webkit.WebResourceError
+import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.LinearLayout
@@ -25,10 +28,17 @@ import android.widget.TextView
  * store, with no copy and no computer.
  *
  * The phone's default browser cannot be used for this: Android gives no app a way to read
- * another app's cookies, so the sign-in page is shown here, in the app.
+ * another app's cookies. The cookie is also HttpOnly, so a page cannot read it either.
+ *
+ * Spotify's page throws out what looks like a WebView ("Oops! Something went wrong" after the
+ * email). So the page is given a plain Chrome name, and it sees a real visit first: the home page
+ * of the player sets the cookies the sign-in and its anti-bot check expect.
  */
 object SpDcBrowser {
     private const val LOGIN_URL = "https://accounts.spotify.com/en/login?continue=https%3A%2F%2Fopen.spotify.com%2F"
+
+    /** The page opened before the sign-in: it is where the session cookie lives, and where the other cookies come from. */
+    private const val HOME_URL = "https://open.spotify.com/"
 
     /** How often the page's cookies are read while the sign-in lasts. */
     private const val POLL_MS = 600L
@@ -41,6 +51,9 @@ object SpDcBrowser {
     fun open(activity: Activity, onCode: (String) -> Unit): Dialog {
         val dialog = Dialog(activity, android.R.style.Theme_DeviceDefault_Light_NoActionBar)
         val handler = Handler(Looper.getMainLooper())
+
+        // Set before the page loads: a cookie refused at the door cannot be read later.
+        CookieManager.getInstance().setAcceptCookie(true)
 
         val root = LinearLayout(activity).apply {
             orientation = LinearLayout.VERTICAL
@@ -58,6 +71,13 @@ object SpDcBrowser {
             textSize = 16f
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
         })
+        val reload = TextView(activity).apply {
+            text = activity.getString(app.myspoti.engine.R.string.welcome_browser_reload)
+            setTextColor(Color.parseColor("#1DB954"))
+            textSize = 15f
+            setPadding(dp(activity, 16), dp(activity, 8), dp(activity, 16), dp(activity, 8))
+        }
+        bar.addView(reload)
         bar.addView(TextView(activity).apply {
             text = activity.getString(app.myspoti.engine.R.string.welcome_browser_close)
             setTextColor(Color.parseColor("#1DB954"))
@@ -65,26 +85,60 @@ object SpDcBrowser {
             setPadding(dp(activity, 16), dp(activity, 8), dp(activity, 16), dp(activity, 8))
             setOnClickListener { dialog.dismiss() }
         })
+        val hint = TextView(activity).apply {
+            text = activity.getString(app.myspoti.engine.R.string.welcome_browser_hint)
+            setTextColor(Color.parseColor("#535353"))
+            textSize = 12f
+            setPadding(dp(activity, 16), dp(activity, 8), dp(activity, 16), dp(activity, 8))
+            setBackgroundColor(Color.WHITE)
+        }
         val progress = ProgressBar(activity, null, android.R.attr.progressBarStyleHorizontal).apply {
             isIndeterminate = true
         }
 
-        val view = WebView(activity).apply {
-            settings.javaScriptEnabled = true
-            settings.domStorageEnabled = true
-            settings.databaseEnabled = true
-            settings.loadWithOverviewMode = true
-            settings.useWideViewPort = true
-            // Spotify's page expects a browser: the WebView marker in the name ("; wv") goes.
-            settings.userAgentString = settings.userAgentString.replace("; wv", "")
-            webViewClient = object : WebViewClient() {
-                override fun onPageFinished(v: WebView, url: String) { progress.visibility = ProgressBar.GONE }
+        val view = WebView(activity)
+        // Spotify's page expects a browser: the WebView's two markers ("; wv" and "Version/4.0 ")
+        // go, and what is left is the name of Chrome on this same phone.
+        val name = view.settings.userAgentString
+            .replace("; wv", "")
+            .replace("Version/4.0 ", "")
+            .trim()
+        view.settings.apply {
+            javaScriptEnabled = true
+            domStorageEnabled = true
+            databaseEnabled = true
+            javaScriptCanOpenWindowsAutomatically = true
+            loadWithOverviewMode = true
+            useWideViewPort = true
+            userAgentString = name
+        }
+        // A page may open a small window of its own (the anti-bot check does): it counts, and the
+        // dialog stays over it.
+        view.webChromeClient = WebChromeClient()
+        // The sign-in itself may go through another domain (accounts.spotify.com): its cookies count too.
+        CookieManager.getInstance().setAcceptThirdPartyCookies(view, true)
+
+        // The page the sign-in is done from, loaded once, before the sign-in itself.
+        var firstPage = true
+        fun loadLogin() {
+            firstPage = false
+            progress.visibility = ProgressBar.VISIBLE
+            view.loadUrl(LOGIN_URL)
+        }
+        view.webViewClient = object : WebViewClient() {
+            override fun onPageFinished(v: WebView, url: String) {
+                progress.visibility = ProgressBar.GONE
+                if (firstPage) loadLogin()
+            }
+
+            override fun onReceivedError(v: WebView, request: WebResourceRequest, error: WebResourceError) {
+                progress.visibility = ProgressBar.GONE
             }
         }
-        // The sign-in itself may go through another domain (accounts.spotify.com): its cookies count too.
-        CookieManager.getInstance().apply { setAcceptCookie(true); setAcceptThirdPartyCookies(view, true) }
+        reload.setOnClickListener { loadLogin() }
 
         root.addView(bar, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        root.addView(hint, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         root.addView(progress, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(activity, 3)))
         root.addView(view, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
 
@@ -117,7 +171,7 @@ object SpDcBrowser {
             }
         }
 
-        view.loadUrl(LOGIN_URL)
+        view.loadUrl(HOME_URL)
         handler.postDelayed(poll, POLL_MS)
         dialog.show()
         return dialog
@@ -126,7 +180,9 @@ object SpDcBrowser {
     /** The session cookie (sp_dc) of Spotify's page as the WebView's store holds it, or an empty string. */
     private fun sessionCookie(): String = runCatching {
         val jar = CookieManager.getInstance()
-        listOf("https://open.spotify.com/", "https://accounts.spotify.com/", "https://www.spotify.com/")
+        // A cookie just set lives in memory only: the store is written before it is read.
+        jar.flush()
+        listOf("https://open.spotify.com/", "https://accounts.spotify.com/", "https://www.spotify.com/", "https://accounts.spotify.com/en/login")
             .asSequence()
             .mapNotNull { jar.getCookie(it) }
             .flatMap { it.split(';').asSequence() }

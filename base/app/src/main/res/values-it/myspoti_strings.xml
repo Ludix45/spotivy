@@ -18,6 +18,8 @@
     <string name="welcome_browser_or">oppure incolla sotto il codice sp_dc</string>
     <string name="welcome_browser_title">Accedi a Spotify</string>
     <string name="welcome_browser_close">Chiudi</string>
+    <string name="welcome_browser_reload">Ricarica</string>
+    <string name="welcome_browser_hint">Se Spotify mostra un errore, spegni per un minuto la VPN e il blocco degli annunci, poi tocca Ricarica.</string>
     <string name="remove_from_liked">Rimuovi dai Brani che ti piacciono</string>
     <string name="repeat_on">Ripeti: attivo</string>
     <string name="repeat_one">Ripeti brano</string>

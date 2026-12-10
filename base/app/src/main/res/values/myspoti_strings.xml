@@ -18,6 +18,8 @@
     <string name="welcome_browser_or">or paste the sp_dc code below</string>
     <string name="welcome_browser_title">Sign in to Spotify</string>
     <string name="welcome_browser_close">Close</string>
+    <string name="welcome_browser_reload">Reload</string>
+    <string name="welcome_browser_hint">If Spotify shows an error, turn off the VPN and any ad blocker for a minute, then tap Reload.</string>
     <string name="remove_from_liked">Remove from Liked Songs</string>
     <string name="repeat_on">Repeat: on</string>
     <string name="repeat_one">Repeat one</string>

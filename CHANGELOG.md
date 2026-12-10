@@ -2,6 +2,11 @@
 
 Each release on GitHub shows its section below. The app shows it too when it offers the update. Every detail: [docs/CHANGELOG-full.md](docs/CHANGELOG-full.md).
 
+## 1.1.0-beta.3
+
+- 🔑 **Sign-in that gets through**: Spotify's page said "Oops! Something went wrong" after the email, because it saw a browser inside an app. The page now sees a plain Chrome, opens the player first, and keeps the cookies it sets. A **Reload** button sits at the top, with a line that says what to turn off when Spotify still refuses.
+- 🧱 **No more text under a button**: the sign-in parts sit under the words now, in one column that scrolls on a short screen. The "Log in with Spotify" button no longer covers the name and the features.
+
 ## 1.1.0-beta.2
 
 - 🔤 **A new mark**: the green wave of Myspoti becomes a green S, the letter of Spotivy, on the same dark tile. The launcher icon, the four colour variants, the TV banner and the logo files all change with it, and "Spotify" and the old name are gone from every screen.

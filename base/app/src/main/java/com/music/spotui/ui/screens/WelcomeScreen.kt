@@ -21,6 +21,8 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -98,13 +100,19 @@ fun WelcomeScreen(onLogin: (String) -> Unit, onBrowserLogin: () -> Unit = {}, er
     }
     Box(Modifier.fillMaxSize().background(AppBackground)) {
         Glow(Modifier.fillMaxSize())
-        Box(Modifier.fillMaxSize().systemBarsPadding().padding(horizontal = 28.dp, vertical = 24.dp)) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
-                modifier = Modifier.fillMaxWidth().align(Alignment.Center).padding(bottom = 120.dp),
-            ) {
-                Image(
+        // One column from top to bottom: the sign-in parts sit under the words, never over them.
+        // A short screen scrolls instead of pushing one part onto another.
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Top,
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .systemBarsPadding()
+                .padding(horizontal = 28.dp, vertical = 24.dp),
+        ) {
+            Spacer(Modifier.height(8.dp))
+            Image(
                     painter = painterResource(R.drawable.ic_launcher_foreground),
                     contentDescription = null,
                     modifier = Modifier
@@ -118,15 +126,15 @@ fun WelcomeScreen(onLogin: (String) -> Unit, onBrowserLogin: () -> Unit = {}, er
                         .clip(RoundedCornerShape(32.dp))
                         .background(tone(0xFF181818)),
                 )
-                Spacer(Modifier.height(28.dp))
-                Text(stringResource(R.string.app_name), color = AppText, fontFamily = AppSans, fontWeight = FontWeight.ExtraBold,
-                    fontSize = 40.sp, modifier = Modifier.rise(1))
-                Spacer(Modifier.height(12.dp))
-                Box(Modifier.rise(2)) { Features() }
-            }
+            Spacer(Modifier.height(28.dp))
+            Text(stringResource(R.string.app_name), color = AppText, fontFamily = AppSans, fontWeight = FontWeight.ExtraBold,
+                fontSize = 40.sp, modifier = Modifier.rise(1))
+            Spacer(Modifier.height(12.dp))
+            Box(Modifier.rise(2)) { Features() }
+            Spacer(Modifier.height(28.dp))
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.fillMaxWidth().align(Alignment.BottomCenter).rise(3),
+                modifier = Modifier.fillMaxWidth().rise(3),
             ) {
                 // The easy way: Spotify's own page inside the app takes the session code by itself.
                 Box(
