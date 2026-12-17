@@ -51,7 +51,13 @@ object LocalPlayer {
      * How far ahead the player reads: enough to keep the song playing to its end and the next
      * song ready, so a lost connection does not stop playback before either is over.
      */
-    private const val MAX_BUFFER_MS = 15 * 60_000L
+    private const val MAX_BUFFER_MS = 15 * 60_000
+    /**
+     * Media3 sizes an audio-only buffer from its tracks (about 12.5 MB unless told otherwise),
+     * less than a lossless song. This cap lets the time above hold lossless audio and still keeps
+     * memory in check on long songs (the time limit stops the loading first for small streams).
+     */
+    private const val MAX_BUFFER_BYTES = 96 * 1024 * 1024
 
     private val audioAttributes = AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build()
 
@@ -87,6 +93,8 @@ object LocalPlayer {
         .setLoadControl(
             androidx.media3.exoplayer.DefaultLoadControl.Builder()
                 .setBufferDurationsMs(15_000, MAX_BUFFER_MS, 2_000, 12_000)
+                .setTargetBufferBytes(MAX_BUFFER_BYTES)
+                .setPrioritizeTimeOverSizeThresholds(true)
                 .build(),
         )
         // Downloaded songs are encrypted files: the player reads them through the decrypting source.
