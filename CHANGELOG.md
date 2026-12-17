@@ -2,6 +2,11 @@
 
 Each release on GitHub shows its section below. The app shows it too when it offers the update. Every detail: [docs/CHANGELOG-full.md](docs/CHANGELOG-full.md).
 
+## 1.1.1-beta.1
+
+- 🎧 **The whole song stays in the buffer**: the app's own player now reads up to 15 minutes ahead, so the song playing reaches its end when the connection drops and the next song is already loaded when it starts.
+- 🎨 **The new mark in the Now Bar**: the status bar and Samsung Now Bar icon is now Spotivy's white ring with the sound wave across it, in place of the old Myspoti wave.
+
 ## 1.1.0
 
 - 🎨 **A new mark**: a white ring on the dark tile, with the green sound wave of Spotivy across it. The launcher icon, the four colour variants, the TV banner and the logo files all change with it.

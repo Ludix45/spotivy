@@ -47,6 +47,12 @@ object LocalPlayer {
     private var exo: ExoPlayer? = null
     private val errors = StreamErrors()
 
+    /**
+     * How far ahead the player reads: enough to keep the song playing to its end and the next
+     * song ready, so a lost connection does not stop playback before either is over.
+     */
+    private const val MAX_BUFFER_MS = 15 * 60_000L
+
     private val audioAttributes = AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build()
 
     /**
@@ -73,13 +79,14 @@ object LocalPlayer {
         // the main player has them and the fade follows its play state.
         .setAudioAttributes(audioAttributes, main && !mirrorActive)
         .setHandleAudioBecomingNoisy(main)
-        // A much larger buffer than Media3's default (50 s at most): a song's audio is read far
-        // ahead, so a lost connection no longer stops the song. A fast network fills it in a
-        // second, and playback still starts as soon as 2 s are ready (a mix's deck must be ready
-        // within 1.5 s, so the start buffer stays short).
+        // A much larger buffer than Media3's default (50 s at most): the song playing and the next
+        // one are read ahead whole (up to [MAX_BUFFER_MS]), so a lost connection no longer stops
+        // the song before its end and the next song starts from the buffer. A fast network fills
+        // it in a few seconds, and playback still starts as soon as 2 s are ready (a mix's deck
+        // must be ready within 1.5 s, so the start buffer stays short).
         .setLoadControl(
             androidx.media3.exoplayer.DefaultLoadControl.Builder()
-                .setBufferDurationsMs(15_000, 180_000, 2_000, 12_000)
+                .setBufferDurationsMs(15_000, MAX_BUFFER_MS, 2_000, 12_000)
                 .build(),
         )
         // Downloaded songs are encrypted files: the player reads them through the decrypting source.
