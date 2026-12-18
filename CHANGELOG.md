@@ -2,6 +2,11 @@
 
 Each release on GitHub shows its section below. The app shows it too when it offers the update. Every detail: [docs/CHANGELOG-full.md](docs/CHANGELOG-full.md).
 
+## 1.1.1-beta.2
+
+- 🎧 **The buffer now covers Spotify's own streaming**: the app keeps the whole audio file of the song playing and of the next one on the phone, and hands it to Spotify's player as it asks for it. When the connection drops, the song plays to its end and the next one starts already loaded.
+- 📶 **The player no longer stops when the connection drops**: the Spotify page keeps seeing a working connection while its audio comes from the app's copy.
+
 ## 1.1.1-beta.1
 
 - 🎧 **The whole song stays in the buffer**: the app's own player now reads up to 15 minutes ahead, so the song playing reaches its end when the connection drops and the next song is already loaded when it starts.

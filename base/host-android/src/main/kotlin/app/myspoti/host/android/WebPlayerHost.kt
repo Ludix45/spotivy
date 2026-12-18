@@ -201,8 +201,8 @@ class WebPlayerHost(private val context: Context) : BridgeHost {
         }
     }
 
-    /** Fetches the audio files itself: the last request the WebView would stamp with its package. */
-    private val media = MediaProxy(MediaProxy.client()) { relay.identityPair() }
+    /** Answers the Web Player's audio requests from the app's own copy of the song when it can. */
+    private val media = MediaProxy(MediaProxy.client(), context.cacheDir, { relay.identityPair() }, online = { _online.value })
 
     /**
      * WebView profiles (androidx.webkit MULTI_PROFILE): each account keeps its own cookies and Web
@@ -344,15 +344,16 @@ class WebPlayerHost(private val context: Context) : BridgeHost {
                     loginSteps++
                     Logbook.log("login step #$loginSteps ${request.method} ${url.substringAfter("accounts.spotify.com").substringBefore('?').take(90)}")
                 }
-                // The music itself: fetched here, so the WebView's own package-name header never
-                // travels with it (see MediaProxy).
+                // The music itself: the song playing and the next one are read whole ahead into the
+                // app's cache and their range requests answered from there, so a dropped connection
+                // does not stop the song before its end and the next one starts loaded (see AudioCache).
+                // A request the cache cannot answer goes to the WebView as it always did.
                 if (media.handles(url)) {
-                    val proxied = media.fetch(request)
-                    if (proxied != null) {
-                        if (debuggable) Logbook.log("audio proxied ${url.substringAfterLast('/').take(12)}…")
-                        return proxied
+                    val buffered = media.fetch(request)
+                    if (buffered != null) {
+                        if (debuggable) Logbook.log("audio from buffer ${url.substringAfterLast('/').take(12)}…")
+                        return buffered
                     }
-                    Logbook.log("audio proxy failed, the WebView fetches it: ${Logbook.noQuery(url).take(110)}")
                 }
                 return null
             }

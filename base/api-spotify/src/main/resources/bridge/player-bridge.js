@@ -42,6 +42,13 @@
     }
   } catch (e) { /* keep the real values */ }
 
+  // A lost connection must not make the page pause: the app answers the page's audio range requests
+  // from its own copy of the song while it lasts (see host-android AudioCache). The page keeps asking
+  // for the next segment and gets it from disk, so it must not take the phone for offline.
+  try {
+    Object.defineProperty(Navigator.prototype, 'onLine', { configurable: true, get: () => true });
+  } catch (e) { /* keep the real value */ }
+
   const VERSION = 1;
   const READY_TIMEOUT_MS = 60000;
 
