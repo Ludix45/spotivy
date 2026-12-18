@@ -223,7 +223,7 @@ internal class AudioCache(
             for ((k, values) in response.headers.toMultimap()) {
                 val name = k.lowercase()
                 if (name in STORED_DROP || name in REPLACED) continue
-                h[k] = values.joinToString(", ")
+                h[httpName(k)] = values.joinToString(", ")
             }
             entry.headers = h
             entry.mime = response.header("Content-Type")?.substringBefore(';')?.trim()?.takeIf { it.isNotEmpty() } ?: "video/mp4"
@@ -387,7 +387,7 @@ internal class AudioCache(
                 for ((k, values) in response.headers.toMultimap()) {
                     val name = k.lowercase()
                     if (name in STORED_DROP || name in REPLACED) continue
-                    headers[k] = values.joinToString(", ")
+                    headers[httpName(k)] = values.joinToString(", ")
                 }
                 val mime = response.header("Content-Type")?.substringBefore(';')?.trim()?.takeIf { it.isNotEmpty() } ?: "application/json"
                 val cached = SmallCached(bytes, headers, mime)
@@ -489,6 +489,10 @@ internal class AudioCache(
             val m = Regex("^bytes\\s+(\\d+)-(\\d+)/(\\d+|\\*)$").find(value?.trim().orEmpty()) ?: return null
             return ContentRange(m.groupValues[1].toLong(), m.groupValues[2].toLong(), m.groupValues[3].toLongOrNull())
         }
+
+        /** A canonical header name: OkHttp 5 lowercases header names in toMultimap(); WebView wants "Access-Control-Allow-Origin". */
+        internal fun httpName(name: String): String =
+            name.split('-').filter { it.isNotEmpty() }.joinToString("-") { it.lowercase().replaceFirstChar(Char::uppercaseChar) }
 
         /** Headers never copied to the app's own request: transport ones, the WebView's stamp, and conditions. */
         private val REQUEST_SKIP = setOf(
