@@ -59,7 +59,7 @@ class AudioCacheTest {
             assertEquals(206, r1.statusCode)
             assertEquals("video/mp4", r1.headers["Content-Type"])
             assertEquals("bytes 1292-164684/400000", r1.headers["Content-Range"])
-            assertEquals("165393", r1.headers["Content-Length"])
+            assertEquals("163393", r1.headers["Content-Length"])
             assertEquals("https://open.spotify.com", r1.headers["Access-Control-Allow-Origin"])
             // Android WebView checks the range against available() and skips its first byte again
             // on an intercepted stream (crbug.com/571186732): the wrapper makes that skip land on
